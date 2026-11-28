@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: sidesa-web
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Catatan Penyimpanan Persisten (memerlukan Render Paid Plan, mis. starter):
+      # Jika menggunakan Render Persistent Disk dengan Mount Path /var/data,
+      # ubah `plan: free` menjadi `plan: starter` lalu aktifkan blok `disk`
+      # dan envVar `SIDESA_DATA_DIR` di bawah ini:
+      #
+      # - key: SIDESA_DATA_DIR
+      #   value: /var/data
+    # disk:
+    #   name: sidesa-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
