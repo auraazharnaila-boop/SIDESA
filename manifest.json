@@ -1,0 +1,17 @@
+{
+  "name": "SIDESA — Pelayanan Administrasi Surat Desa",
+  "short_name": "SIDESA",
+  "description": "Portal layanan pengajuan surat desa online, pelacakan permohonan, verifikasi operator, persetujuan kepala desa, arsip digital, dan verifikasi QR Code.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230f766e'/%3E%3Cpath d='M96 34L42 58v36c0 34 23 64 54 72 31-8 54-38 54-72V58L96 34z' fill='%23ccfbf1'/%3E%3Cpath d='M76 96l14 14 28-30' stroke='%230f766e' stroke-width='12' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

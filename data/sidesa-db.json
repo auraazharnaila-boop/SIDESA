@@ -1,0 +1,810 @@
+﻿{
+    "villageConfig":  {
+                          "villageName":  "Desa Sukamaju (Percontohan)",
+                          "districtName":  "Kecamatan Harapan Jaya",
+                          "regencyName":  "Kabupaten Nusantara",
+                          "officeAddress":  "Jl. Balai Desa No. 01, Sukamaju 40123",
+                          "phone":  "0812-0000-0101 (Contoh)",
+                          "email":  "pelayanan@desa-sukamaju.example.id",
+                          "operationalHours":  "Senin - Jumat, 08.00 - 15.30 WIB",
+                          "headOfVillageName":  "H. Ahmad Fauzi, S.Sos.",
+                          "headOfVillageNip":  "19780412 200501 1 008",
+                          "letterNumberFormat":  "{KODE}/{URUT}/DS-SKM/{BULAN_ROMAWI}/{TAHUN}",
+                          "nextSequence":  14
+                      },
+    "users":  [
+                  {
+                      "id":  "usr-warga-1",
+                      "name":  "Budi Santoso",
+                      "email":  "budi@warga.id",
+                      "phone":  "081234567890",
+                      "role":  "warga",
+                      "status":  "active",
+                      "residentId":  "res-1",
+                      "nikVerified":  true,
+                      "passwordHash":  "pbkdf2$5cd17ca0603eaa715baad2feb930c322$4739491d9465ebfc41cfcd65200c94f729ff355b9d0a6f4af1a11234bde91577",
+                      "createdAt":  "2026-10-01T08:00:00Z"
+                  },
+                  {
+                      "id":  "usr-warga-2",
+                      "name":  "Siti Aminah",
+                      "email":  "siti@warga.id",
+                      "phone":  "081298765432",
+                      "role":  "warga",
+                      "status":  "active",
+                      "residentId":  "res-2",
+                      "nikVerified":  true,
+                      "passwordHash":  "pbkdf2$5cd17ca0603eaa715baad2feb930c322$4739491d9465ebfc41cfcd65200c94f729ff355b9d0a6f4af1a11234bde91577",
+                      "createdAt":  "2026-10-05T09:15:00Z"
+                  },
+                  {
+                      "id":  "usr-op-1",
+                      "name":  "Rina Kartika",
+                      "email":  "operator@desa.id",
+                      "phone":  "081311112222",
+                      "role":  "operator",
+                      "status":  "active",
+                      "residentId":  null,
+                      "nikVerified":  true,
+                      "passwordHash":  "pbkdf2$5cd17ca0603eaa715baad2feb930c322$4739491d9465ebfc41cfcd65200c94f729ff355b9d0a6f4af1a11234bde91577",
+                      "createdAt":  "2026-09-01T08:00:00Z"
+                  },
+                  {
+                      "id":  "usr-kades-1",
+                      "name":  "H. Ahmad Fauzi, S.Sos.",
+                      "email":  "kades@desa.id",
+                      "phone":  "081322223333",
+                      "role":  "kepala_desa",
+                      "status":  "active",
+                      "residentId":  null,
+                      "nikVerified":  true,
+                      "passwordHash":  "pbkdf2$5cd17ca0603eaa715baad2feb930c322$4739491d9465ebfc41cfcd65200c94f729ff355b9d0a6f4af1a11234bde91577",
+                      "createdAt":  "2026-09-01T08:00:00Z"
+                  },
+                  {
+                      "id":  "usr-admin-1",
+                      "name":  "Super Admin SIDESA",
+                      "email":  "admin@desa.id",
+                      "phone":  "081333334444",
+                      "role":  "admin",
+                      "status":  "active",
+                      "residentId":  null,
+                      "nikVerified":  true,
+                      "passwordHash":  "pbkdf2$5cd17ca0603eaa715baad2feb930c322$4739491d9465ebfc41cfcd65200c94f729ff355b9d0a6f4af1a11234bde91577",
+                      "createdAt":  "2026-09-01T08:00:00Z"
+                  }
+              ],
+    "residents":  [
+                      {
+                          "id":  "res-1",
+                          "userId":  "usr-warga-1",
+                          "nik":  "3201011505920001",
+                          "kk":  "3201011001150001",
+                          "name":  "Budi Santoso",
+                          "birthPlace":  "Bandung",
+                          "birthDate":  "1992-05-15",
+                          "gender":  "Laki-laki",
+                          "religion":  "Islam",
+                          "maritalStatus":  "Kawin",
+                          "occupation":  "Wiraswasta",
+                          "address":  "Dusun Krajan RT 02/RW 01",
+                          "dusun":  "Dusun Krajan",
+                          "phone":  "081234567890",
+                          "linkStatus":  "Terverifikasi",
+                          "siakSyncedAt":  "2026-11-01T10:00:00Z"
+                      },
+                      {
+                          "id":  "res-2",
+                          "userId":  "usr-warga-2",
+                          "nik":  "3201015208960002",
+                          "kk":  "3201011001160004",
+                          "name":  "Siti Aminah",
+                          "birthPlace":  "Garut",
+                          "birthDate":  "1996-08-12",
+                          "gender":  "Perempuan",
+                          "religion":  "Islam",
+                          "maritalStatus":  "Belum Kawin",
+                          "occupation":  "Karyawan Swasta",
+                          "address":  "Dusun Melati RT 04/RW 02",
+                          "dusun":  "Dusun Melati",
+                          "phone":  "081298765432",
+                          "linkStatus":  "Terverifikasi",
+                          "siakSyncedAt":  "2026-11-01T10:00:00Z"
+                      },
+                      {
+                          "id":  "res-3",
+                          "userId":  null,
+                          "nik":  "3201012003850003",
+                          "kk":  "3201011001120009",
+                          "name":  "Dedi Kusuma",
+                          "birthPlace":  "Sumedang",
+                          "birthDate":  "1985-03-20",
+                          "gender":  "Laki-laki",
+                          "religion":  "Islam",
+                          "maritalStatus":  "Kawin",
+                          "occupation":  "Petani",
+                          "address":  "Dusun Kenanga RT 01/RW 03",
+                          "dusun":  "Dusun Kenanga",
+                          "phone":  "081355556666",
+                          "linkStatus":  "Belum Tertaut",
+                          "siakSyncedAt":  "2026-10-15T09:00:00Z"
+                      }
+                  ],
+    "letterTypes":  [
+                        {
+                            "id":  "lt-sku",
+                            "code":  "503",
+                            "name":  "Surat Keterangan Usaha (SKU)",
+                            "category":  "Usaha \u0026 Ekonomi",
+                            "description":  "Surat resmi keterangan kepemilikan usaha mikro/kecil warga untuk pengajuan KUR, perizinan, atau kemitraan.",
+                            "estimate":  "1 Hari Kerja",
+                            "fee":  "Gratis",
+                            "isActive":  true,
+                            "requirements":  [
+                                                 "Foto/Scan KTP Pemilik",
+                                                 "Foto/Scan Kartu Keluarga",
+                                                 "Surat Pengantar RT/RW",
+                                                 "Foto Tempat Usaha"
+                                             ],
+                            "fields":  [
+                                           {
+                                               "key":  "businessName",
+                                               "label":  "Nama Usaha / Toko",
+                                               "placeholder":  "Contoh: Warung Sembako Barokah",
+                                               "required":  true
+                                           },
+                                           {
+                                               "key":  "businessSector",
+                                               "label":  "Bidang Usaha",
+                                               "placeholder":  "Contoh: Perdagangan Eceran / Kuliner",
+                                               "required":  true
+                                           },
+                                           {
+                                               "key":  "businessAddress",
+                                               "label":  "Alamat Tempat Usaha",
+                                               "placeholder":  "Dusun, RT/RW, Desa",
+                                               "required":  true
+                                           },
+                                           {
+                                               "key":  "businessSince",
+                                               "label":  "Lama Usaha Berdiri",
+                                               "placeholder":  "Contoh: Sejak 2021 (5 tahun)",
+                                               "required":  true
+                                           },
+                                           {
+                                               "key":  "purpose",
+                                               "label":  "Keperluan Pembuatan Surat",
+                                               "placeholder":  "Contoh: Persyaratan pengajuan KUR BRI",
+                                               "required":  true
+                                           }
+                                       ],
+                            "templateBody":  "Yang bertanda tangan di bawah ini Kepala Desa Sukamaju menerangkan bahwa penduduk dengan identitas di atas benar memiliki dan menjalankan usaha {{businessName}} di bidang {{businessSector}} yang beralamat di {{businessAddress}} ({{businessSince}}). Surat keterangan ini diberikan untuk keperluan {{purpose}}."
+                        },
+                        {
+                            "id":  "lt-sktm",
+                            "code":  "401",
+                            "name":  "Surat Keterangan Tidak Mampu (SKTM)",
+                            "category":  "Bantuan Sosial",
+                            "description":  "Dokumen keterangan kondisi ekonomi keluarga untuk pengajuan beasiswa, KIP, BPJS PBI, atau bantuan sosial.",
+                            "estimate":  "1 Hari Kerja",
+                            "fee":  "Gratis",
+                            "isActive":  true,
+                            "requirements":  [
+                                                 "Foto/Scan KTP \u0026 KK",
+                                                 "Surat Pengantar RT/RW",
+                                                 "Foto Kondisi Rumah Tampak Depan"
+                                             ],
+                            "fields":  [
+                                           {
+                                               "key":  "dependents",
+                                               "label":  "Jumlah Tanggungan Keluarga",
+                                               "placeholder":  "Contoh: 3 Orang",
+                                               "required":  true
+                                           },
+                                           {
+                                               "key":  "incomeEstimate",
+                                               "label":  "Perkiraan Penghasilan / Bulan",
+                                               "placeholder":  "Contoh: Rp 1.200.000",
+                                               "required":  true
+                                           },
+                                           {
+                                               "key":  "purpose",
+                                               "label":  "Keperluan Pengajuan",
+                                               "placeholder":  "Contoh: Pengajuan Beasiswa Pendidikan / KIP Kuliah",
+                                               "required":  true
+                                           }
+                                       ],
+                            "templateBody":  "Yang bertanda tangan di bawah ini Kepala Desa Sukamaju menerangkan dengan sebenarnya bahwa warga tersebut di atas tergolong keluarga kurang mampu dengan penghasilan rata-rata {{incomeEstimate}} per bulan dan {{dependents}} tanggungan. Surat keterangan ini dipergunakan untuk {{purpose}}."
+                        },
+                        {
+                            "id":  "lt-skck",
+                            "code":  "300",
+                            "name":  "Surat Pengantar SKCK",
+                            "category":  "Keterangan Umum",
+                            "description":  "Surat pengantar resmi dari desa menuju Polsek/Polres untuk penerbitan Surat Keterangan Catatan Kepolisian.",
+                            "estimate":  "1 Hari Kerja",
+                            "fee":  "Gratis",
+                            "isActive":  true,
+                            "requirements":  [
+                                                 "Foto/Scan KTP",
+                                                 "Foto/Scan Kartu Keluarga",
+                                                 "Foto/Scan Akta Kelahiran"
+                                             ],
+                            "fields":  [
+                                           {
+                                               "key":  "purpose",
+                                               "label":  "Keperluan SKCK",
+                                               "placeholder":  "Contoh: Melamar Pekerjaan / CPNS",
+                                               "required":  true
+                                           },
+                                           {
+                                               "key":  "policeDestination",
+                                               "label":  "Instansi Kepolisian Tujuan",
+                                               "placeholder":  "Contoh: Polsek Harapan Jaya / Polres Nusantara",
+                                               "required":  true
+                                           }
+                                       ],
+                            "templateBody":  "Berdasarkan catatan administrasi kependudukan dan pengamatan lingkungan desa, warga yang bersangkutan berkelakuan baik, tidak pernah tersangkut perkara pidana, dan diberikan pengantar ke {{policeDestination}} untuk keperluan {{purpose}}."
+                        },
+                        {
+                            "id":  "lt-domisili",
+                            "code":  "470",
+                            "name":  "Surat Keterangan Domisili",
+                            "category":  "Kependudukan",
+                            "description":  "Keterangan resmi tempat tinggal penduduk saat ini untuk keperluan pekerjaan, sekolah, atau administrasi perbankan.",
+                            "estimate":  "1 Hari Kerja",
+                            "fee":  "Gratis",
+                            "isActive":  true,
+                            "requirements":  [
+                                                 "Foto/Scan KTP",
+                                                 "Surat Pengantar RT/RW",
+                                                 "Bukti Tempat Tinggal / Surat Sewa"
+                                             ],
+                            "fields":  [
+                                           {
+                                               "key":  "originAddress",
+                                               "label":  "Alamat Asal (Sesuai KTP)",
+                                               "placeholder":  "Alamat asal lengkap",
+                                               "required":  true
+                                           },
+                                           {
+                                               "key":  "currentAddress",
+                                               "label":  "Alamat Domisili Saat Ini",
+                                               "placeholder":  "Alamat tinggal sekarang di desa",
+                                               "required":  true
+                                           },
+                                           {
+                                               "key":  "stayDuration",
+                                               "label":  "Lama Tinggal",
+                                               "placeholder":  "Contoh: 2 Tahun",
+                                               "required":  true
+                                           },
+                                           {
+                                               "key":  "purpose",
+                                               "label":  "Keperluan",
+                                               "placeholder":  "Contoh: Pembukaan rekening / Administrasi kerja",
+                                               "required":  true
+                                           }
+                                       ],
+                            "templateBody":  "Menerangkan bahwa warga dengan data identitas di atas saat ini benar berdomisili dan bertempat tinggal di {{currentAddress}} selama {{stayDuration}} (alamat asal {{originAddress}}). Surat keterangan domisili ini diterbitkan untuk keperluan {{purpose}}."
+                        },
+                        {
+                            "id":  "lt-lhr",
+                            "code":  "474",
+                            "name":  "Surat Keterangan Kelahiran / Kematian",
+                            "category":  "Kependudukan",
+                            "description":  "Pengantar pencatatan peristiwa penting kelahiran atau kematian menuju Dinas Kependudukan dan Pencatatan Sipil.",
+                            "estimate":  "1-2 Hari Kerja",
+                            "fee":  "Gratis",
+                            "isActive":  true,
+                            "requirements":  [
+                                                 "KTP Pelapor \u0026 Saksi",
+                                                 "Kartu Keluarga",
+                                                 "Surat Keterangan Bidan / Rumah Sakit"
+                                             ],
+                            "fields":  [
+                                           {
+                                               "key":  "eventType",
+                                               "label":  "Jenis Peristiwa",
+                                               "placeholder":  "Kelahiran atau Kematian",
+                                               "required":  true
+                                           },
+                                           {
+                                               "key":  "subjectName",
+                                               "label":  "Nama Subjek (Bayi / Almarhum)",
+                                               "placeholder":  "Nama lengkap",
+                                               "required":  true
+                                           },
+                                           {
+                                               "key":  "eventDate",
+                                               "label":  "Tanggal \u0026 Lokasi Peristiwa",
+                                               "placeholder":  "Contoh: 12 November 2026 di RSUD",
+                                               "required":  true
+                                           },
+                                           {
+                                               "key":  "purpose",
+                                               "label":  "Keperluan",
+                                               "placeholder":  "Contoh: Pengurusan Akta di Disdukcapil",
+                                               "required":  true
+                                           }
+                                       ],
+                            "templateBody":  "Menerangkan bahwa telah terjadi peristiwa {{eventType}} atas nama {{subjectName}} pada {{eventDate}} berdasarkan laporan resmi dan keterangan saksi/fasilitas kesehatan. Surat ini dibuat untuk {{purpose}}."
+                        },
+                        {
+                            "id":  "lt-bm",
+                            "code":  "474.2",
+                            "name":  "Surat Keterangan Belum Menikah",
+                            "category":  "Kependudukan",
+                            "description":  "Surat pernyataan status perkawinan belum menikah untuk persyaratan pernikahan (N1-N4) atau pendaftaran instansi.",
+                            "estimate":  "1 Hari Kerja",
+                            "fee":  "Gratis",
+                            "isActive":  true,
+                            "requirements":  [
+                                                 "Foto/Scan KTP",
+                                                 "Foto/Scan Kartu Keluarga",
+                                                 "Surat Pernyataan Bermaterai"
+                                             ],
+                            "fields":  [
+                                           {
+                                               "key":  "purpose",
+                                               "label":  "Keperluan Surat",
+                                               "placeholder":  "Contoh: Persyaratan pendaftaran kerja / Pernikahan",
+                                               "required":  true
+                                           }
+                                       ],
+                            "templateBody":  "Yang bertanda tangan di bawah ini Kepala Desa Sukamaju menerangkan berdasarkan data kependudukan dan pengantar RT/RW bahwa yang bersangkutan berstatus Belum Kawin / Belum Pernah Menikah. Surat keterangan ini diberikan untuk keperluan {{purpose}}."
+                        }
+                    ],
+    "requests":  [
+                     {
+                         "id":  "req-1",
+                         "registrationNumber":  "REG-2026-0001",
+                         "userId":  "usr-warga-1",
+                         "residentId":  "res-1",
+                         "letterTypeId":  "lt-sku",
+                         "letterTypeName":  "Surat Keterangan Usaha (SKU)",
+                         "status":  "Selesai",
+                         "applicant":  {
+                                           "nik":  "3201011505920001",
+                                           "name":  "Budi Santoso",
+                                           "birthPlace":  "Bandung",
+                                           "birthDate":  "1992-05-15",
+                                           "phone":  "081234567890",
+                                           "address":  "Dusun Krajan RT 02/RW 01"
+                                       },
+                         "formData":  {
+                                          "businessName":  "Warung Sembako Barokah",
+                                          "businessSector":  "Perdagangan Eceran",
+                                          "businessAddress":  "Dusun Krajan RT 02/RW 01",
+                                          "businessSince":  "Sejak 2021",
+                                          "purpose":  "Persyaratan pengajuan KUR Mikro"
+                                      },
+                         "attachments":  [
+                                             {
+                                                 "id":  "att-1",
+                                                 "label":  "KTP Pemilik",
+                                                 "fileName":  "ktp-budi-contoh.svg",
+                                                 "mimeType":  "image/svg+xml",
+                                                 "size":  1024,
+                                                 "storedName":  "",
+                                                 "checked":  true
+                                             },
+                                             {
+                                                 "id":  "att-2",
+                                                 "label":  "Kartu Keluarga",
+                                                 "fileName":  "kk-budi-contoh.svg",
+                                                 "mimeType":  "image/svg+xml",
+                                                 "size":  1024,
+                                                 "storedName":  "",
+                                                 "checked":  true
+                                             }
+                                         ],
+                         "verificationNotes":  "Seluruh dokumen lengkap dan sesuai data kependudukan.",
+                         "messages":  [
+                                          {
+                                              "id":  "msg-1",
+                                              "senderName":  "Budi Santoso",
+                                              "senderRole":  "warga",
+                                              "text":  "Mohon dibantu proses untuk keperluan KUR minggu ini.",
+                                              "createdAt":  "2026-11-20T09:10:00Z"
+                                          },
+                                          {
+                                              "id":  "msg-2",
+                                              "senderName":  "Rina Kartika",
+                                              "senderRole":  "operator",
+                                              "text":  "Berkas sudah diverifikasi dan diteruskan ke Kepala Desa.",
+                                              "createdAt":  "2026-11-20T11:30:00Z"
+                                          }
+                                      ],
+                         "histories":  [
+                                           {
+                                               "oldStatus":  "Draft",
+                                               "newStatus":  "Diajukan",
+                                               "changedBy":  "Budi Santoso",
+                                               "role":  "warga",
+                                               "notes":  "Permohonan dikirim melalui portal warga.",
+                                               "createdAt":  "2026-11-20T09:05:00Z"
+                                           },
+                                           {
+                                               "oldStatus":  "Diajukan",
+                                               "newStatus":  "Dalam Verifikasi",
+                                               "changedBy":  "Rina Kartika",
+                                               "role":  "operator",
+                                               "notes":  "Operator mulai memeriksa kelengkapan berkas.",
+                                               "createdAt":  "2026-11-20T10:15:00Z"
+                                           },
+                                           {
+                                               "oldStatus":  "Dalam Verifikasi",
+                                               "newStatus":  "Terverifikasi",
+                                               "changedBy":  "Rina Kartika",
+                                               "role":  "operator",
+                                               "notes":  "Data dan berkas persyaratan dinyatakan lengkap.",
+                                               "createdAt":  "2026-11-20T11:20:00Z"
+                                           },
+                                           {
+                                               "oldStatus":  "Terverifikasi",
+                                               "newStatus":  "Menunggu Persetujuan",
+                                               "changedBy":  "Rina Kartika",
+                                               "role":  "operator",
+                                               "notes":  "Draft surat nomor 503/011/DS-SKM/XI/2026 dikirim ke Kepala Desa.",
+                                               "createdAt":  "2026-11-20T11:35:00Z"
+                                           },
+                                           {
+                                               "oldStatus":  "Menunggu Persetujuan",
+                                               "newStatus":  "Selesai",
+                                               "changedBy":  "H. Ahmad Fauzi, S.Sos.",
+                                               "role":  "kepala_desa",
+                                               "notes":  "Disetujui dan diterbitkan ke Arsip Digital.",
+                                               "createdAt":  "2026-11-20T14:00:00Z"
+                                           }
+                                       ],
+                         "createdAt":  "2026-11-20T09:05:00Z",
+                         "updatedAt":  "2026-11-20T14:00:00Z"
+                     },
+                     {
+                         "id":  "req-2",
+                         "registrationNumber":  "REG-2026-0002",
+                         "userId":  "usr-warga-1",
+                         "residentId":  "res-1",
+                         "letterTypeId":  "lt-domisili",
+                         "letterTypeName":  "Surat Keterangan Domisili",
+                         "status":  "Menunggu Persetujuan",
+                         "applicant":  {
+                                           "nik":  "3201011505920001",
+                                           "name":  "Budi Santoso",
+                                           "birthPlace":  "Bandung",
+                                           "birthDate":  "1992-05-15",
+                                           "phone":  "081234567890",
+                                           "address":  "Dusun Krajan RT 02/RW 01"
+                                       },
+                         "formData":  {
+                                          "originAddress":  "Jl. Cihampelas No. 45, Bandung",
+                                          "currentAddress":  "Dusun Krajan RT 02/RW 01, Desa Sukamaju",
+                                          "stayDuration":  "4 Tahun",
+                                          "purpose":  "Administrasi pembaruan data rekening bank"
+                                      },
+                         "attachments":  [
+                                             {
+                                                 "id":  "att-3",
+                                                 "label":  "KTP Pemohon",
+                                                 "fileName":  "ktp-budi-domisili.svg",
+                                                 "mimeType":  "image/svg+xml",
+                                                 "size":  1024,
+                                                 "storedName":  "",
+                                                 "checked":  true
+                                             },
+                                             {
+                                                 "id":  "att-4",
+                                                 "label":  "Pengantar RT/RW",
+                                                 "fileName":  "pengantar-rt-02.svg",
+                                                 "mimeType":  "image/svg+xml",
+                                                 "size":  1024,
+                                                 "storedName":  "",
+                                                 "checked":  true
+                                             }
+                                         ],
+                         "verificationNotes":  "Identitas sesuai NIK dan pengantar RT/RW valid.",
+                         "messages":  [
+
+                                      ],
+                         "histories":  [
+                                           {
+                                               "oldStatus":  "Draft",
+                                               "newStatus":  "Diajukan",
+                                               "changedBy":  "Budi Santoso",
+                                               "role":  "warga",
+                                               "notes":  "Permohonan diajukan.",
+                                               "createdAt":  "2026-11-26T08:30:00Z"
+                                           },
+                                           {
+                                               "oldStatus":  "Diajukan",
+                                               "newStatus":  "Terverifikasi",
+                                               "changedBy":  "Rina Kartika",
+                                               "role":  "operator",
+                                               "notes":  "Berkas diverifikasi lengkap.",
+                                               "createdAt":  "2026-11-26T10:00:00Z"
+                                           },
+                                           {
+                                               "oldStatus":  "Terverifikasi",
+                                               "newStatus":  "Menunggu Persetujuan",
+                                               "changedBy":  "Rina Kartika",
+                                               "role":  "operator",
+                                               "notes":  "Draft nomor 470/012/DS-SKM/XI/2026 menunggu persetujuan Kepala Desa.",
+                                               "createdAt":  "2026-11-26T10:30:00Z"
+                                           }
+                                       ],
+                         "createdAt":  "2026-11-26T08:30:00Z",
+                         "updatedAt":  "2026-11-26T10:30:00Z"
+                     },
+                     {
+                         "id":  "req-3",
+                         "registrationNumber":  "REG-2026-0003",
+                         "userId":  "usr-warga-2",
+                         "residentId":  "res-2",
+                         "letterTypeId":  "lt-skck",
+                         "letterTypeName":  "Surat Pengantar SKCK",
+                         "status":  "Diajukan",
+                         "applicant":  {
+                                           "nik":  "3201015208960002",
+                                           "name":  "Siti Aminah",
+                                           "birthPlace":  "Garut",
+                                           "birthDate":  "1996-08-12",
+                                           "phone":  "081298765432",
+                                           "address":  "Dusun Melati RT 04/RW 02"
+                                       },
+                         "formData":  {
+                                          "purpose":  "Melamar pekerjaan di perusahaan swasta",
+                                          "policeDestination":  "Polsek Harapan Jaya"
+                                      },
+                         "attachments":  [
+                                             {
+                                                 "id":  "att-5",
+                                                 "label":  "KTP Pemohon",
+                                                 "fileName":  "ktp-siti.svg",
+                                                 "mimeType":  "image/svg+xml",
+                                                 "size":  1024,
+                                                 "storedName":  "",
+                                                 "checked":  false
+                                             },
+                                             {
+                                                 "id":  "att-6",
+                                                 "label":  "Kartu Keluarga",
+                                                 "fileName":  "kk-siti.svg",
+                                                 "mimeType":  "image/svg+xml",
+                                                 "size":  1024,
+                                                 "storedName":  "",
+                                                 "checked":  false
+                                             }
+                                         ],
+                         "verificationNotes":  "",
+                         "messages":  [
+
+                                      ],
+                         "histories":  [
+                                           {
+                                               "oldStatus":  "Draft",
+                                               "newStatus":  "Diajukan",
+                                               "changedBy":  "Siti Aminah",
+                                               "role":  "warga",
+                                               "notes":  "Permohonan baru masuk antrean operator.",
+                                               "createdAt":  "2026-11-28T07:15:00Z"
+                                           }
+                                       ],
+                         "createdAt":  "2026-11-28T07:15:00Z",
+                         "updatedAt":  "2026-11-28T07:15:00Z"
+                     },
+                     {
+                         "id":  "req-4",
+                         "registrationNumber":  "REG-2026-0004",
+                         "userId":  "usr-warga-2",
+                         "residentId":  "res-2",
+                         "letterTypeId":  "lt-sktm",
+                         "letterTypeName":  "Surat Keterangan Tidak Mampu (SKTM)",
+                         "status":  "Perlu Perbaikan",
+                         "applicant":  {
+                                           "nik":  "3201015208960002",
+                                           "name":  "Siti Aminah",
+                                           "birthPlace":  "Garut",
+                                           "birthDate":  "1996-08-12",
+                                           "phone":  "081298765432",
+                                           "address":  "Dusun Melati RT 04/RW 02"
+                                       },
+                         "formData":  {
+                                          "dependents":  "2 Orang",
+                                          "incomeEstimate":  "Rp 1.400.000",
+                                          "purpose":  "Pengajuan keringanan biaya pendidikan"
+                                      },
+                         "attachments":  [
+                                             {
+                                                 "id":  "att-7",
+                                                 "label":  "KTP \u0026 KK",
+                                                 "fileName":  "ktp-kk-siti.svg",
+                                                 "mimeType":  "image/svg+xml",
+                                                 "size":  1024,
+                                                 "storedName":  "",
+                                                 "checked":  true
+                                             }
+                                         ],
+                         "verificationNotes":  "Mohon unggah foto kondisi rumah tampak depan serta surat pengantar RT 04/RW 02 yang jelas.",
+                         "messages":  [
+                                          {
+                                              "id":  "msg-3",
+                                              "senderName":  "Rina Kartika",
+                                              "senderRole":  "operator",
+                                              "text":  "Lampiran foto rumah belum terunggah. Silakan lengkapi melalui tombol Perbaiki \u0026 Kirim Ulang.",
+                                              "createdAt":  "2026-11-27T13:00:00Z"
+                                          }
+                                      ],
+                         "histories":  [
+                                           {
+                                               "oldStatus":  "Draft",
+                                               "newStatus":  "Diajukan",
+                                               "changedBy":  "Siti Aminah",
+                                               "role":  "warga",
+                                               "notes":  "Permohonan dikirim.",
+                                               "createdAt":  "2026-11-27T10:00:00Z"
+                                           },
+                                           {
+                                               "oldStatus":  "Diajukan",
+                                               "newStatus":  "Dalam Verifikasi",
+                                               "changedBy":  "Rina Kartika",
+                                               "role":  "operator",
+                                               "notes":  "Pemeriksaan kelengkapan dokumen.",
+                                               "createdAt":  "2026-11-27T12:30:00Z"
+                                           },
+                                           {
+                                               "oldStatus":  "Dalam Verifikasi",
+                                               "newStatus":  "Perlu Perbaikan",
+                                               "changedBy":  "Rina Kartika",
+                                               "role":  "operator",
+                                               "notes":  "Mohon unggah foto kondisi rumah tampak depan serta surat pengantar RT 04/RW 02 yang jelas.",
+                                               "createdAt":  "2026-11-27T13:00:00Z"
+                                           }
+                                       ],
+                         "createdAt":  "2026-11-27T10:00:00Z",
+                         "updatedAt":  "2026-11-27T13:00:00Z"
+                     }
+                 ],
+    "letters":  [
+                    {
+                        "id":  "ltr-1",
+                        "requestId":  "req-1",
+                        "registrationNumber":  "REG-2026-0001",
+                        "letterNumber":  "503/011/DS-SKM/XI/2026",
+                        "verificationCode":  "VER-SIDESA-2026-0011",
+                        "letterTypeName":  "Surat Keterangan Usaha (SKU)",
+                        "applicantName":  "Budi Santoso",
+                        "applicantNikMasked":  "3201••••••••0001",
+                        "contentBody":  "Yang bertanda tangan di bawah ini Kepala Desa Sukamaju menerangkan bahwa penduduk atas nama Budi Santoso benar memiliki dan menjalankan usaha Warung Sembako Barokah di bidang Perdagangan Eceran yang beralamat di Dusun Krajan RT 02/RW 01 (Sejak 2021). Surat keterangan ini diberikan untuk keperluan Persyaratan pengajuan KUR Mikro.",
+                        "version":  1,
+                        "status":  "Selesai",
+                        "createdBy":  "Rina Kartika",
+                        "approverId":  "usr-kades-1",
+                        "approverName":  "H. Ahmad Fauzi, S.Sos.",
+                        "approvalNotes":  "Disetujui sesuai hasil verifikasi.",
+                        "approvedAt":  "2026-11-20T14:00:00Z",
+                        "issuedAt":  "2026-11-20T14:00:00Z"
+                    },
+                    {
+                        "id":  "ltr-2",
+                        "requestId":  "req-2",
+                        "registrationNumber":  "REG-2026-0002",
+                        "letterNumber":  "470/012/DS-SKM/XI/2026",
+                        "verificationCode":  "",
+                        "letterTypeName":  "Surat Keterangan Domisili",
+                        "applicantName":  "Budi Santoso",
+                        "applicantNikMasked":  "3201••••••••0001",
+                        "contentBody":  "Menerangkan bahwa warga atas nama Budi Santoso saat ini benar berdomisili dan bertempat tinggal di Dusun Krajan RT 02/RW 01, Desa Sukamaju selama 4 Tahun (alamat asal Jl. Cihampelas No. 45, Bandung). Surat keterangan domisili ini diterbitkan untuk keperluan Administrasi pembaruan data rekening bank.",
+                        "version":  1,
+                        "status":  "Menunggu Persetujuan",
+                        "createdBy":  "Rina Kartika",
+                        "approverId":  null,
+                        "approverName":  null,
+                        "approvalNotes":  "",
+                        "approvedAt":  null,
+                        "issuedAt":  null
+                    }
+                ],
+    "notifications":  [
+                          {
+                              "id":  "ntf-1",
+                              "userId":  "usr-warga-1",
+                              "message":  "Surat Keterangan Usaha (503/011/DS-SKM/XI/2026) telah disetujui dan siap diunduh.",
+                              "isRead":  false,
+                              "createdAt":  "2026-11-20T14:00:00Z"
+                          },
+                          {
+                              "id":  "ntf-2",
+                              "userId":  "usr-warga-2",
+                              "message":  "Permohonan REG-2026-0004 membutuhkan perbaikan berkas oleh pemohon.",
+                              "isRead":  false,
+                              "createdAt":  "2026-11-27T13:00:00Z"
+                          },
+                          {
+                              "id":  "ntf-3",
+                              "userId":  "usr-kades-1",
+                              "message":  "1 draft surat (REG-2026-0002) menunggu persetujuan Kepala Desa.",
+                              "isRead":  false,
+                              "createdAt":  "2026-11-26T10:30:00Z"
+                          },
+                          {
+                              "id":  "ntf-4",
+                              "userId":  "usr-op-1",
+                              "message":  "Permohonan baru REG-2026-0003 masuk ke meja verifikasi.",
+                              "isRead":  false,
+                              "createdAt":  "2026-11-28T07:15:00Z"
+                          }
+                      ],
+    "activityLogs":  [
+                         {
+                             "id":  "log-b9764d7b",
+                             "userId":  "usr-warga-1",
+                             "userName":  "Budi Santoso",
+                             "role":  "warga",
+                             "action":  "LOGOUT",
+                             "entityType":  "users",
+                             "entityId":  "usr-warga-1",
+                             "detail":  "Keluar dari sistem",
+                             "createdAt":  "2026-11-28T09:00:31Z"
+                         },
+                         {
+                             "id":  "log-46816b47",
+                             "userId":  "usr-warga-1",
+                             "userName":  "Budi Santoso",
+                             "role":  "warga",
+                             "action":  "LOGIN",
+                             "entityType":  "users",
+                             "entityId":  "usr-warga-1",
+                             "detail":  "Masuk ke sistem SIDESA",
+                             "createdAt":  "2026-11-28T08:59:24Z"
+                         },
+                         {
+                             "id":  "log-1",
+                             "userId":  "usr-warga-1",
+                             "userName":  "Budi Santoso",
+                             "role":  "warga",
+                             "action":  "SUBMIT_REQUEST",
+                             "entityType":  "letter_requests",
+                             "entityId":  "REG-2026-0001",
+                             "detail":  "Mengajukan Surat Keterangan Usaha (SKU)",
+                             "createdAt":  "2026-11-20T09:05:00Z"
+                         },
+                         {
+                             "id":  "log-2",
+                             "userId":  "usr-op-1",
+                             "userName":  "Rina Kartika",
+                             "role":  "operator",
+                             "action":  "VERIFY_PASS",
+                             "entityType":  "letter_requests",
+                             "entityId":  "REG-2026-0001",
+                             "detail":  "Meloloskan verifikasi berkas REG-2026-0001",
+                             "createdAt":  "2026-11-20T11:20:00Z"
+                         },
+                         {
+                             "id":  "log-3",
+                             "userId":  "usr-kades-1",
+                             "userName":  "H. Ahmad Fauzi, S.Sos.",
+                             "role":  "kepala_desa",
+                             "action":  "APPROVE_LETTER",
+                             "entityType":  "letters",
+                             "entityId":  "503/011/DS-SKM/XI/2026",
+                             "detail":  "Menyetujui dan menerbitkan surat SKU ke Arsip Digital",
+                             "createdAt":  "2026-11-20T14:00:00Z"
+                         },
+                         {
+                             "id":  "log-4",
+                             "userId":  "usr-op-1",
+                             "userName":  "Rina Kartika",
+                             "role":  "operator",
+                             "action":  "REQUEST_REVISION",
+                             "entityType":  "letter_requests",
+                             "entityId":  "REG-2026-0004",
+                             "detail":  "Meminta perbaikan berkas SKTM (foto rumah belum diunggah)",
+                             "createdAt":  "2026-11-27T13:00:00Z"
+                         }
+                     ],
+    "sessions":  [
+
+                 ],
+    "lastUpdated":  "2026-11-28T09:00:31Z"
+}

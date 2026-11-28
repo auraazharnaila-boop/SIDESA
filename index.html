@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIDESA — Sistem Informasi Pelayanan Administrasi Surat Desa</title>
+  <meta name="description" content="Portal pelayanan administrasi surat desa daring: ajukan surat, pantau status permohonan, unduh surat resmi, dan verifikasi keaslian dokumen dengan QR Code." />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <div class="brand" onclick="SIDESA_APP.switchTab('home')">
+        <div class="brand-logo">
+          <span class="material-symbols-outlined">verified_user</span>
+        </div>
+        <div>
+          <div class="brand-title">SIDESA</div>
+          <div class="brand-sub" id="brand-village-name">Pelayanan Administrasi Desa</div>
+        </div>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Buka navigasi">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+
+      <nav class="nav-links" id="main-nav">
+        <button class="nav-btn active" data-tab="home">
+          <span class="material-symbols-outlined">home</span>
+          Beranda &amp; Katalog
+        </button>
+        <button class="nav-btn" data-tab="apply">
+          <span class="material-symbols-outlined">edit_document</span>
+          Ajukan Surat Baru
+        </button>
+        <button class="nav-btn" data-tab="status">
+          <span class="material-symbols-outlined">timeline</span>
+          Status Permohonan
+        </button>
+        <button class="nav-btn" data-tab="verify">
+          <span class="material-symbols-outlined">qr_code_scanner</span>
+          Verifikasi Dokumen QR
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-secondary btn-sm hidden" id="btn-notifications" title="Notifikasi">
+          <span class="material-symbols-outlined">notifications</span>
+          <span id="notif-badge" class="badge badge-teal hidden">0</span>
+        </button>
+        <div id="auth-area">
+          <button class="btn btn-primary btn-sm" id="btn-open-login" onclick="SIDESA_APP.openLoginModal()">
+            <span class="material-symbols-outlined">login</span>
+            Masuk / Daftar
+          </button>
+        </div>
+        <a href="petugas.html" class="btn btn-soft btn-sm" title="Portal Operator, Kepala Desa & Admin">
+          <span class="material-symbols-outlined">admin_panel_settings</span>
+          Portal Petugas
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Connection mode banner -->
+  <div id="mode-banner" class="no-print" style="background:#f0fdfa;border-bottom:1px solid #99f6e4;padding:6px 0;font-size:0.78rem;color:#0f766e;">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <span id="mode-banner-text">Memeriksa koneksi server lokal SIDESA...</span>
+      <span style="color:#475569;">Layanan Web 24 Jam &bull; Data Percontohan Pemerintah Desa</span>
+    </div>
+  </div>
+
+  <!-- VIEW: HOME & CATALOG -->
+  <main id="view-home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span class="material-symbols-outlined" style="font-size:16px;">bolt</span>
+            Smart Village &bull; Layanan Administrasi Surat Online
+          </div>
+          <h1>Urus Surat Keterangan Desa Lebih Cepat, Transparan, &amp; Terlacak.</h1>
+          <p class="lead">
+            Ajukan permohonan surat keterangan usaha, domisili, SKTM, hingga pengantar SKCK langsung dari rumah.
+            Pantau proses verifikasi operator hingga persetujuan Kepala Desa secara real-time.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" onclick="SIDESA_APP.startApplication()">
+              <span class="material-symbols-outlined">add_circle</span>
+              Ajukan Surat Baru
+            </button>
+            <a href="#panduan-alur" class="btn btn-secondary btn-lg">
+              <span class="material-symbols-outlined">menu_book</span>
+              Panduan Persyaratan
+            </a>
+          </div>
+
+          <div class="quick-track-box">
+            <div class="quick-track-label">
+              <span class="material-symbols-outlined" style="font-size:17px;color:var(--primary);">search</span>
+              Pelacakan Cepat Permohonan
+            </div>
+            <form id="quick-track-form" class="quick-track-row">
+              <input type="text" id="quick-track-input" class="input" placeholder="Masukkan Nomor Registrasi (contoh: REG-2026-0001)" required />
+              <button type="submit" class="btn btn-primary">Lacak Status</button>
+            </form>
+            <div id="quick-track-result" class="hidden" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="hero-stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><span class="material-symbols-outlined">task_alt</span></div>
+            <div class="stat-value" id="stat-completed">0</div>
+            <div class="stat-label">Surat Resmi Terbit</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><span class="material-symbols-outlined">pending_actions</span></div>
+            <div class="stat-value" id="stat-progress">0</div>
+            <div class="stat-label">Permohonan Diproses</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><span class="material-symbols-outlined">description</span></div>
+            <div class="stat-value" id="stat-types">0</div>
+            <div class="stat-label">Jenis Layanan Surat</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><span class="material-symbols-outlined">payments</span></div>
+            <div class="stat-value">Gratis</div>
+            <div class="stat-label">Biaya Retribusi Desa</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="section" id="katalog-surat">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Katalog Layanan Surat Desa</h2>
+            <p class="section-sub">Pilih jenis surat untuk melihat daftar persyaratan dan langsung mengisi formulir permohonan.</p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <input type="search" id="catalog-search" class="input" style="width:240px;" placeholder="Cari nama surat..." />
+          </div>
+        </div>
+
+        <div class="filter-pills" id="catalog-filters" style="margin-bottom:22px;">
+          <button class="pill-btn active" data-cat="Semua">Semua Kategori</button>
+          <button class="pill-btn" data-cat="Kependudukan">Kependudukan</button>
+          <button class="pill-btn" data-cat="Usaha & Ekonomi">Usaha &amp; Ekonomi</button>
+          <button class="pill-btn" data-cat="Bantuan Sosial">Bantuan Sosial</button>
+          <button class="pill-btn" data-cat="Keterangan Umum">Keterangan Umum</button>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4-Step Guide -->
+    <section class="section" id="panduan-alur" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Alur Pengajuan 4 Langkah</h2>
+            <p class="section-sub">Proses standar pelayanan administrasi surat dari pengajuan hingga terbit.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3 style="margin:0 0 6px;font-size:1.02rem;">Pilih Surat &amp; Siapkan Berkas</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.87rem;">Periksa persyaratan dokumen seperti foto KTP, Kartu Keluarga, atau pengantar RT/RW sesuai jenis surat.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3 style="margin:0 0 6px;font-size:1.02rem;">Isi Formulir &amp; Unggah File</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.87rem;">Lengkapi formulir online dan unggah lampiran. Sistem akan menerbitkan nomor registrasi unik secara otomatis.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3 style="margin:0 0 6px;font-size:1.02rem;">Verifikasi &amp; Persetujuan</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.87rem;">Operator memeriksa kelengkapan berkas, membuat draft bernomor resmi, lalu diteruskan ke Kepala Desa.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">4</div>
+            <h3 style="margin:0 0 6px;font-size:1.02rem;">Unduh PDF &amp; Verifikasi QR</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.87rem;">Surat final yang disetujui dapat langsung dicetak/diunduh dalam format PDF lengkap dengan QR Code validasi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Office Info & FAQ -->
+    <section class="section">
+      <div class="container info-faq-grid">
+        <div class="card">
+          <div class="badge badge-teal" style="margin-bottom:12px;">
+            <span class="material-symbols-outlined" style="font-size:15px;">location_city</span>
+            Informasi Kantor Desa
+          </div>
+          <h3 style="margin:0 0 12px;" id="info-village-name">Pemerintah Desa Sukamaju</h3>
+          <div style="display:grid;gap:10px;font-size:0.9rem;color:var(--text-muted);">
+            <div style="display:flex;gap:10px;">
+              <span class="material-symbols-outlined" style="color:var(--primary);">place</span>
+              <span id="info-address">Jl. Balai Desa No. 01</span>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <span class="material-symbols-outlined" style="color:var(--primary);">schedule</span>
+              <span id="info-hours">Senin - Jumat, 08.00 - 15.30 WIB</span>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <span class="material-symbols-outlined" style="color:var(--primary);">mail</span>
+              <span id="info-email">pelayanan@desa-sukamaju.example.id</span>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <span class="material-symbols-outlined" style="color:var(--primary);">support_agent</span>
+              <span id="info-phone">0812-0000-0101</span>
+            </div>
+          </div>
+          <div class="alert alert-info" style="margin-top:18px;">
+            <span class="material-symbols-outlined">info</span>
+            <div>
+              <strong>Catatan Operasional:</strong> Portal web aktif 24 jam untuk pengajuan mandiri. Verifikasi oleh operator dilakukan pada jam kerja kantor desa.
+            </div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-soft" onclick="SIDESA_APP.openHelpdeskNotice()">
+              <span class="material-symbols-outlined">chat</span>
+              Helpdesk WhatsApp Desa
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px;">Pertanyaan Umum (FAQ)</h3>
+          <div id="faq-list">
+            <div class="faq-item">
+              <button class="faq-trigger" onclick="SIDESA_APP.toggleFaq(this)">
+                Apakah pengajuan surat melalui SIDESA dikenakan biaya?
+                <span class="material-symbols-outlined">expand_more</span>
+              </button>
+              <div class="faq-body">Seluruh layanan administrasi surat keterangan di pemerintah desa percontohan ini gratis (Rp 0) dan tidak dipungut biaya apa pun.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" onclick="SIDESA_APP.toggleFaq(this)">
+                Bagaimana jika dokumen saya diminta perbaikan oleh operator?
+                <span class="material-symbols-outlined">expand_more</span>
+              </button>
+              <div class="faq-body hidden">Buka menu <strong>Status Permohonan</strong>, baca catatan kekurangan dari operator, lalu klik tombol <strong>Perbaiki &amp; Kirim Ulang</strong> untuk memperbarui data atau mengunggah ulang berkas tanpa membuat permohonan baru.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" onclick="SIDESA_APP.toggleFaq(this)">
+                Apakah surat ber-QR Code dapat langsung dicek keasliannya?
+                <span class="material-symbols-outlined">expand_more</span>
+              </button>
+              <div class="faq-body hidden">Ya. Setiap surat resmi yang telah disetujui Kepala Desa memiliki kode verifikasi dan QR Code yang dapat dipindai atau dimasukkan di halaman <strong>Verifikasi Dokumen QR</strong>.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" onclick="SIDESA_APP.toggleFaq(this)">
+                Format file apa saja yang dapat diunggah sebagai syarat?
+                <span class="material-symbols-outlined">expand_more</span>
+              </button>
+              <div class="faq-body hidden">Sistem menerima gambar JPG, JPEG, PNG, WEBP, dan dokumen PDF dengan ukuran maksimal 2,5 MB per berkas.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW: APPLY WIZARD -->
+  <main id="view-apply" class="section hidden">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Formulir Pengajuan Surat Online</h2>
+          <p class="section-sub">Ikuti langkah pengisian formulir dan unggah dokumen persyaratan yang diminta.</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="SIDESA_APP.switchTab('home')">
+          <span class="material-symbols-outlined">arrow_back</span>
+          Kembali ke Katalog
+        </button>
+      </div>
+
+      <div id="apply-auth-gate" class="card hidden" style="max-width:680px;margin:0 auto;text-align:center;padding:36px;">
+        <span class="material-symbols-outlined" style="font-size:48px;color:var(--primary);">lock_person</span>
+        <h3 style="margin:10px 0 8px;">Masuk sebagai Warga untuk Mengajukan Surat</h3>
+        <p style="color:var(--text-muted);margin:0 0 20px;">
+          Sesuai aturan bisnis SIDESA, setiap permohonan surat terhubung dengan akun masyarakat agar status dapat dipantau dan surat final dapat diunduh secara aman.
+        </p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="SIDESA_APP.openLoginModal()">Masuk / Daftar Akun Warga</button>
+          <button class="btn btn-soft" onclick="SIDESA_APP.quickDemoLogin('budi@warga.id')">Masuk Demo Warga (Budi Santoso)</button>
+        </div>
+      </div>
+
+      <div id="apply-wizard-wrapper">
+        <div class="stepper" id="wizard-stepper">
+          <div class="stepper-item active" data-step="1"><span class="stepper-dot">1</span> Jenis Surat</div>
+          <div class="stepper-item" data-step="2"><span class="stepper-dot">2</span> Identitas</div>
+          <div class="stepper-item" data-step="3"><span class="stepper-dot">3</span> Detail &amp; Berkas</div>
+          <div class="stepper-item" data-step="4"><span class="stepper-dot">4</span> Konfirmasi</div>
+        </div>
+
+        <div class="wizard-layout">
+          <div class="card" id="wizard-form-card">
+            <!-- Step 1 -->
+            <div id="wizard-step-1">
+              <h3 style="margin-top:0;">1. Pilih Jenis Surat</h3>
+              <div class="form-group">
+                <label class="form-label" for="wiz-letter-type">Jenis Surat Administrasi</label>
+                <select id="wiz-letter-type" class="select"></select>
+              </div>
+              <div id="wiz-type-preview" class="alert alert-info" style="flex-direction:column;"></div>
+              <div style="margin-top:20px;display:flex;justify-content:flex-end;">
+                <button class="btn btn-primary" onclick="SIDESA_APP.wizardNext(2)">
+                  Lanjut ke Identitas <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div id="wizard-step-2" class="hidden">
+              <h3 style="margin-top:0;">2. Data Identitas Pemohon</h3>
+              <div id="wiz-nik-link-badge" style="margin-bottom:14px;"></div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="wiz-nik">NIK (16 Digit) *</label>
+                  <input type="text" id="wiz-nik" class="input" maxlength="16" placeholder="320101..." />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="wiz-name">Nama Lengkap *</label>
+                  <input type="text" id="wiz-name" class="input" placeholder="Sesuai KTP" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="wiz-birthplace">Tempat Lahir *</label>
+                  <input type="text" id="wiz-birthplace" class="input" placeholder="Kota/Kabupaten" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="wiz-birthdate">Tanggal Lahir *</label>
+                  <input type="date" id="wiz-birthdate" class="input" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="wiz-phone">Nomor WhatsApp Aktif *</label>
+                  <input type="text" id="wiz-phone" class="input" placeholder="0812..." />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="wiz-address">Alamat Lengkap *</label>
+                <textarea id="wiz-address" class="textarea" placeholder="Dusun, RT/RW, Desa, Kecamatan"></textarea>
+              </div>
+              <div style="display:flex;justify-content:space-between;gap:10px;">
+                <button class="btn btn-secondary" onclick="SIDESA_APP.wizardGo(1)">Kembali</button>
+                <button class="btn btn-primary" onclick="SIDESA_APP.wizardNext(3)">Lanjut ke Detail &amp; Berkas</button>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div id="wizard-step-3" class="hidden">
+              <h3 style="margin-top:0;">3. Detail Permohonan &amp; Unggah Berkas</h3>
+              <div id="wiz-dynamic-fields"></div>
+              <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;" />
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+                <div>
+                  <h4 style="margin:0;">Unggah Dokumen Persyaratan</h4>
+                  <span class="form-hint">Format: JPG, PNG, WEBP, atau PDF (Maks. 2,5 MB per file).</span>
+                </div>
+                <button type="button" class="btn btn-soft btn-sm" onclick="SIDESA_APP.attachSampleFiles()">
+                  <span class="material-symbols-outlined">auto_fix_high</span>
+                  Isi Berkas Uji Cepat
+                </button>
+              </div>
+              <div id="wiz-upload-slots"></div>
+              <div style="display:flex;justify-content:space-between;gap:10px;margin-top:20px;">
+                <button class="btn btn-secondary" onclick="SIDESA_APP.wizardGo(2)">Kembali</button>
+                <button class="btn btn-primary" onclick="SIDESA_APP.wizardNext(4)">Tinjau &amp; Konfirmasi</button>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div id="wizard-step-4" class="hidden">
+              <h3 style="margin-top:0;">4. Konfirmasi &amp; Kirim Permohonan</h3>
+              <div id="wiz-review-summary"></div>
+              <label style="display:flex;align-items:flex-start;gap:10px;margin:16px 0;font-size:0.88rem;cursor:pointer;">
+                <input type="checkbox" id="wiz-agree" style="margin-top:4px;" />
+                <span>Saya menyatakan bahwa seluruh data dan dokumen persyaratan yang saya kirimkan adalah benar, sah, dan dapat dipertanggungjawabkan sesuai ketentuan Pemerintah Desa.</span>
+              </label>
+              <div style="display:flex;justify-content:space-between;gap:10px;">
+                <button class="btn btn-secondary" onclick="SIDESA_APP.wizardGo(3)">Kembali</button>
+                <button class="btn btn-primary" id="btn-submit-request" onclick="SIDESA_APP.submitApplication()">
+                  <span class="material-symbols-outlined">send</span>
+                  Kirim Permohonan
+                </button>
+              </div>
+            </div>
+
+            <!-- Success -->
+            <div id="wizard-success" class="hidden" style="text-align:center;padding:24px 10px;">
+              <span class="material-symbols-outlined" style="font-size:56px;color:var(--success);">check_circle</span>
+              <h3 style="margin:10px 0 6px;">Permohonan Berhasil Dikirim!</h3>
+              <p style="color:var(--text-muted);margin:0 0 14px;">Catat nomor registrasi di bawah ini untuk memantau status verifikasi hingga penerbitan surat:</p>
+              <div style="display:inline-block;padding:12px 24px;border-radius:12px;background:var(--primary-soft);border:1px solid var(--primary-border);font-size:1.3rem;font-weight:800;color:var(--primary);" id="wiz-success-reg">REG-2026-0000</div>
+              <div style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="SIDESA_APP.switchTab('status')">Pantau Status Permohonan</button>
+                <button class="btn btn-secondary" onclick="SIDESA_APP.resetWizard()">Ajukan Surat Lainnya</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side Summary -->
+          <aside class="card" style="position:sticky;top:90px;">
+            <h4 style="margin:0 0 12px;">Ringkasan Layanan</h4>
+            <div id="wiz-sidebar-info" style="font-size:0.88rem;color:var(--text-muted);display:grid;gap:10px;"></div>
+            <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
+            <div class="alert alert-success" style="font-size:0.82rem;">
+              <span class="material-symbols-outlined">shield</span>
+              <div><strong>Keamanan Data:</strong> Dokumen identitas disimpan pada penyimpanan privat server desa dan hanya dapat diakses oleh pemohon serta petugas berwenang.</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW: CITIZEN STATUS & HISTORY -->
+  <main id="view-status" class="section hidden">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Status &amp; Riwayat Permohonan Saya</h2>
+          <p class="section-sub">Pantau tahapan verifikasi, perbaiki berkas bila diminta, atau unduh surat resmi yang sudah selesai.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="SIDESA_APP.startApplication()">
+          <span class="material-symbols-outlined">add</span> Ajukan Baru
+        </button>
+      </div>
+
+      <div id="status-auth-gate" class="card hidden" style="max-width:680px;margin:0 auto;text-align:center;padding:36px;">
+        <span class="material-symbols-outlined" style="font-size:48px;color:var(--primary);">account_circle</span>
+        <h3 style="margin:10px 0 8px;">Masuk untuk Melihat Riwayat Permohonan</h3>
+        <p style="color:var(--text-muted);margin:0 0 20px;">Gunakan akun warga Anda atau coba langsung menggunakan akun demo untuk melihat seluruh alur tracking, perbaikan berkas, dan unduh PDF.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="SIDESA_APP.openLoginModal()">Masuk / Daftar</button>
+          <button class="btn btn-soft" onclick="SIDESA_APP.quickDemoLogin('budi@warga.id')">Demo Budi Santoso</button>
+          <button class="btn btn-soft" onclick="SIDESA_APP.quickDemoLogin('siti@warga.id')">Demo Siti Aminah</button>
+        </div>
+      </div>
+
+      <div id="status-dashboard" class="hidden">
+        <div id="citizen-account-banner" class="card" style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;"></div>
+
+        <div class="card" style="margin-bottom:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+          <input type="search" id="status-search" class="input" style="max-width:300px;" placeholder="Cari nomor registrasi atau jenis surat..." />
+          <select id="status-filter" class="select" style="max-width:220px;">
+            <option value="Semua">Semua Status</option>
+            <option value="Diajukan">Diajukan</option>
+            <option value="Dalam Verifikasi">Dalam Verifikasi</option>
+            <option value="Perlu Perbaikan">Perlu Perbaikan</option>
+            <option value="Terverifikasi">Terverifikasi</option>
+            <option value="Menunggu Persetujuan">Menunggu Persetujuan</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Ditolak">Ditolak</option>
+          </select>
+        </div>
+
+        <div id="citizen-requests-list" style="display:grid;gap:16px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW: QR DOCUMENT VERIFICATION -->
+  <main id="view-verify" class="section hidden">
+    <div class="container" style="max-width:820px;">
+      <div class="card">
+        <div style="text-align:center;margin-bottom:22px;">
+          <div class="brand-logo" style="margin:0 auto 12px;width:54px;height:54px;">
+            <span class="material-symbols-outlined" style="font-size:28px;">qr_code_2</span>
+          </div>
+          <h2 style="margin:0 0 6px;">Verifikasi Keaslian Dokumen Surat Desa</h2>
+          <p style="margin:0;color:var(--text-muted);font-size:0.94rem;">
+            Masukkan Kode Verifikasi QR atau Nomor Surat Resmi untuk memeriksa keabsahan dokumen yang diterbitkan oleh pemerintah desa.
+          </p>
+        </div>
+
+        <form id="verify-form" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input type="text" id="verify-code-input" class="input" style="flex:1;min-width:240px;" placeholder="Contoh: VER-SIDESA-2026-0011 atau 503/011/DS-SKM/XI/2026" required />
+          <button type="submit" class="btn btn-primary">
+            <span class="material-symbols-outlined">verified</span> Periksa Keaslian
+          </button>
+        </form>
+
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:0.8rem;color:var(--text-subtle);">
+          <span>Contoh uji:</span>
+          <button type="button" class="pill-btn" onclick="SIDESA_APP.runVerify('VER-SIDESA-2026-0011')">VER-SIDESA-2026-0011</button>
+          <button type="button" class="pill-btn" onclick="SIDESA_APP.runVerify('503/011/DS-SKM/XI/2026')">503/011/DS-SKM/XI/2026</button>
+        </div>
+
+        <div id="verify-result" style="margin-top:22px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer no-print">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div>
+        <strong style="color:#fff;">SIDESA</strong> &mdash; Sistem Informasi Pelayanan Administrasi Surat Desa
+        <div style="font-size:0.82rem;color:#94a3b8;margin-top:4px;">Smart Village Digital Government Portal &bull; Mendukung Pelacakan &amp; Verifikasi QR Code</div>
+      </div>
+      <div style="display:flex;gap:14px;font-size:0.86rem;">
+        <a href="index.html" style="color:#5eead4;">Portal Warga</a>
+        <a href="petugas.html" style="color:#5eead4;">Portal Petugas &amp; Kepala Desa</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div id="modal-root" class="modal-backdrop hidden no-print" onclick="if(event.target===this) SIDESA_APP.closeModal()">
+    <div class="modal-card" id="modal-box"></div>
+  </div>
+
+  <!-- Hidden Print Container -->
+  <div id="print-area" class="hidden"></div>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="toast-stack no-print"></div>
+
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
